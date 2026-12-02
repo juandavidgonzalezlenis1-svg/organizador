@@ -4,7 +4,7 @@ Automatización en Python que ordena una carpeta llena de archivos revueltos mov
 
 ## Problema que resuelve
 Las carpetas de Descargas acumulan cientos de archivos de distintos tipos sin orden, haciendo que buscar un documento o imagen tome demasiado tiempo. Este script clasifica decenas de archivos en menos de un segundo.
-
+* **Archivos temporales:** El script ignora automáticamente descargas incompletas (`.tmp`, `.crdownload`, `.part`) para no interrumpir archivos en curso.
 ## Cómo usarlo
 Solo necesitas Python 3 instalado (no requiere librerías externas):
 
