@@ -21,7 +21,7 @@ import time                # Para medir cuánto se demora
 
 # Carpeta que se va a ordenar. Empezamos con una de prueba para no
 # tocar tu carpeta de Descargas real.
-CARPETA = Path("descargas_de_prueba")
+CARPETA = Path.home() / "Downloads"
 
 # Cada categoría y las extensiones que le pertenecen
 CATEGORIAS = {
@@ -60,7 +60,13 @@ def organizar(carpeta):
     if not carpeta.exists():
         print(f"No encontré la carpeta '{carpeta}'. ¿Ejecutaste crear_desorden.py?")
         return
-
+        archivos_a_mover = [a for a in carpeta.iterdir() if a.is_file()]
+    respuesta = input(
+        f"Voy a ordenar {len(archivos_a_mover)} archivos en {carpeta}. ¿Continuar? (s/n): "
+    ).strip().lower()
+    if respuesta != "s":
+        print("Operación cancelada. No se movió ningún archivo.")
+        return
     inicio = time.time()                        # Empieza el cronómetro
     movidos = 0                                 # Contador de archivos movidos
 

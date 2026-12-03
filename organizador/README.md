@@ -5,7 +5,7 @@ Toma una carpeta desordenada y mueve cada archivo a una subcarpeta según su tip
 > Este README es el punto de partida. Mejorarlo es uno de los issues del equipo.
 ## Problema que resuelve
 Las carpetas de Descargas acumulan cientos de archivos de distintos tipos sin orden, haciendo que buscar un documento o imagen tome demasiado tiempo. Este script clasifica decenas de archivos en menos de un segundo.
-
+* **Descargas reales seguras:** El script apunta por defecto a la carpeta `Downloads` del usuario y solicita confirmación `(s/n)` antes de mover cualquier archivo.
 * **Sin sobrescritura:** Si ya existe un archivo con el mismo nombre en la carpeta de destino, se renombra automáticamente (`archivo (2).ext`) para no perder información.
 ## Cómo usarlo
 
