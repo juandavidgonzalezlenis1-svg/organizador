@@ -1,45 +1,42 @@
+
 """
 ORGANIZADOR DE DESCARGAS
 ========================
-Toma una carpeta desordenada y mueve cada archivo a una subcarpeta
-según su tipo: Imagenes, Documentos, Videos, Musica, Comprimidos, Otros.
-
-Cómo usarlo:
-    1. Crea la carpeta de prueba:   python crear_desorden.py
-    2. Ordénala:                    python organizador.py
-
-Solo usa módulos que ya vienen con Python. No hay que instalar nada.
+Organiza archivos según su extensión y los mueve
+a una carpeta correspondiente a su categoría.
 """
 
-from pathlib import Path   # Para trabajar con carpetas y archivos
-import shutil              # Para mover archivos
-import time                # Para medir cuánto se demora
-
-# ------------------------------------------------------------------
-# CONFIGURACIÓN: cambia estos valores para adaptar el organizador
-# ------------------------------------------------------------------
+from pathlib import Path
+import shutil
+import time
 
 # Carpeta que se va a ordenar. Empezamos con una de prueba para no
 # tocar tu carpeta de Descargas real.
 CARPETA = Path.home() / "Downloads"
 
-# Cada categoría y las extensiones que le pertenecen
+# Categorías y extensiones de los archivos
 CATEGORIAS = {
-    "Imagenes":    [".jpg", ".jpeg", ".png", ".gif", ".webp"],
-    "Documentos":  [".pdf", ".docx", ".xlsx", ".pptx", ".txt", ".csv"],
-    "Videos":      [".mp4", ".mov", ".avi", ".mkv"],
-    "Musica":      [".mp3", ".wav", ".m4a"],
+    "Imagenes": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg"],
+    "Documentos": [".pdf", ".docx", ".xlsx", ".pptx", ".txt", ".csv"],
+    "Videos": [".mp4", ".mov", ".avi", ".mkv"],
+    "Musica": [".mp3", ".wav", ".m4a"],
     "Comprimidos": [".zip", ".rar", ".7z"],
     }
 EXTENSIONES_IGNORADAS = [".tmp", ".crdownload", ".part"]
 
 def categoria_de(archivo):
-    """Devuelve el nombre de la categoría según la extensión del archivo."""
-    extension = archivo.suffix.lower()          # ".PDF" -> ".pdf"
+    """Devuelve la categoría correspondiente al archivo."""
+
+    extension = archivo.suffix.lower()
+
+    if not extension:
+        return "Otros"
+
     for categoria, extensiones in CATEGORIAS.items():
         if extension in extensiones:
             return categoria
-    return "Otros"                              # Si no está en ninguna
+
+    return "Otros"
 
 def ruta_sin_colision(destino, nombre_archivo):
     """Si el archivo ya existe en destino, devuelve nombre (2).ext, (3).ext, etc."""
@@ -56,9 +53,10 @@ def ruta_sin_colision(destino, nombre_archivo):
         contador += 1
 
 def organizar(carpeta):
-    """Mueve cada archivo de la carpeta a la subcarpeta de su categoría."""
+    """Organiza los archivos dentro de sus respectivas carpetas."""
+
     if not carpeta.exists():
-        print(f"No encontré la carpeta '{carpeta}'. ¿Ejecutaste crear_desorden.py?")
+        print(f"No encontré la carpeta '{carpeta}'.")
         return
         archivos_a_mover = [a for a in carpeta.iterdir() if a.is_file()]
     respuesta = input(
@@ -73,6 +71,7 @@ def organizar(carpeta):
     for archivo in carpeta.iterdir():           # Recorre lo que hay adentro
         if archivo.is_file() and archivo.suffix.lower() not in EXTENSIONES_IGNORADAS:                  # Ignora las carpetas
             categoria = categoria_de(archivo)
+
             destino = carpeta / categoria
             destino.mkdir(exist_ok=True)        # Crea la subcarpeta si no existe
             ruta_final = ruta_sin_colision(destino, archivo.name)
@@ -80,11 +79,14 @@ def organizar(carpeta):
             print(f"  {archivo.name}  ->  {categoria}/{ruta_final.name}")
             movidos += 1                        # Suma uno al contador
 
-    segundos = time.time() - inicio             # Detiene el cronómetro
+            print(f"  {archivo.name} -> {categoria}/")
+            movidos += 1
+
+    segundos = time.time() - inicio
+
     print(f"\n¡Listo! Organicé {movidos} archivos en {segundos:.3f} segundos.")
 
 
-# Esto se ejecuta cuando corres:  python organizador.py
 if __name__ == "__main__":
     print(f"Organizando '{CARPETA}'...\n")
     organizar(CARPETA)

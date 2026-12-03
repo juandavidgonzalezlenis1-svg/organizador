@@ -36,7 +36,23 @@ ARCHIVOS = [
     "contrasenas_NO_ABRIR.txt", "factura_celular.pdf", "musica_gimnasio.mp3",
     "IMG_20261115_0932.jpg", "WhatsApp Video 2026-11-12.mp4", "trabajo_grupal_final.docx",
     "certificado_curso_ingles.pdf", "Captura de pantalla 2026-11-18.png", "evidencia_RA1.zip",
+
+
+    # Nuevas extensiones para probar el Issue 1
+    "logo_vectorial.svg",
+    "reporte_prueba.xlsx",
+    "presentacion_prueba.pptx",
+    "datos_prueba.csv",
+    "comprimido_prueba.rar",
+    "respaldo_prueba.7z",
+    "pelicula_prueba.mkv",
+    "video_prueba.avi",
+
+    # Archivos sin extensión
+    "LICENSE",
+    "Makefile",
 ]
+
 
 if CARPETA.exists():
     shutil.rmtree(CARPETA)              # Empieza siempre desde cero
