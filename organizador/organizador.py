@@ -30,8 +30,8 @@ CATEGORIAS = {
     "Videos":      [".mp4", ".mov", ".avi", ".mkv"],
     "Musica":      [".mp3", ".wav", ".m4a"],
     "Comprimidos": [".zip", ".rar", ".7z"],
-}
-
+    }
+EXTENSIONES_IGNORADAS = [".tmp", ".crdownload", ".part"]
 
 def categoria_de(archivo):
     """Devuelve el nombre de la categoría según la extensión del archivo."""
@@ -65,7 +65,7 @@ def organizar(carpeta):
     movidos = 0                                 # Contador de archivos movidos
 
     for archivo in carpeta.iterdir():           # Recorre lo que hay adentro
-        if archivo.is_file():                   # Ignora las carpetas
+        if archivo.is_file() and archivo.suffix.lower() not in EXTENSIONES_IGNORADAS:                  # Ignora las carpetas
             categoria = categoria_de(archivo)
             destino = carpeta / categoria
             destino.mkdir(exist_ok=True)        # Crea la subcarpeta si no existe
