@@ -19,7 +19,7 @@ REGISTRO = "registro_organizacion.txt"
 
 # Categorías y extensiones de los archivos
 CATEGORIAS = {
-    "Imagenes": [".jpg", ".jpeg", ".png", ".gif", ".webp"],
+    "Imagenes": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg"],
     "Documentos": [".pdf", ".docx", ".xlsx", ".pptx", ".txt", ".csv"],
     "Videos": [".mp4", ".mov", ".avi", ".mkv"],
     "Musica": [".mp3", ".wav", ".m4a"],
@@ -31,6 +31,9 @@ def categoria_de(archivo):
     """Devuelve la categoría correspondiente al archivo."""
 
     extension = archivo.suffix.lower()
+
+    if not extension:
+        return "Otros"
 
     for categoria, extensiones in CATEGORIAS.items():
         if extension in extensiones:
