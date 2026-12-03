@@ -41,6 +41,19 @@ def categoria_de(archivo):
             return categoria
     return "Otros"                              # Si no está en ninguna
 
+def ruta_sin_colision(destino, nombre_archivo):
+    """Si el archivo ya existe en destino, devuelve nombre (2).ext, (3).ext, etc."""
+    ruta = destino / nombre_archivo
+    if not ruta.exists():
+        return ruta
+    stem = ruta.stem
+    suffix = ruta.suffix
+    contador = 2
+    while True:
+        nueva_ruta = destino / f"{stem} ({contador}){suffix}"
+        if not nueva_ruta.exists():
+            return nueva_ruta
+        contador += 1
 
 def organizar(carpeta):
     """Mueve cada archivo de la carpeta a la subcarpeta de su categoría."""
@@ -56,8 +69,9 @@ def organizar(carpeta):
             categoria = categoria_de(archivo)
             destino = carpeta / categoria
             destino.mkdir(exist_ok=True)        # Crea la subcarpeta si no existe
-            shutil.move(str(archivo), str(destino / archivo.name))
-            print(f"  {archivo.name}  ->  {categoria}/")
+            ruta_final = ruta_sin_colision(destino, archivo.name)
+            shutil.move(str(archivo), str(ruta_final))
+            print(f"  {archivo.name}  ->  {categoria}/{ruta_final.name}")
             movidos += 1                        # Suma uno al contador
 
     segundos = time.time() - inicio             # Detiene el cronómetro
