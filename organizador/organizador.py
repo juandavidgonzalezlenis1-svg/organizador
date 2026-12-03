@@ -18,15 +18,15 @@ CARPETA = Path.home() / "Downloads"
 # Archivo donde se guardarán los movimientos
 REGISTRO = "registro_organizacion.txt"
 
-# Categorías y extensiones de los archivos
+# Cada categoría y las extensiones que le pertenecen
 CATEGORIAS = {
     "Imagenes": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg"],
     "Documentos": [".pdf", ".docx", ".xlsx", ".pptx", ".txt", ".csv"],
     "Videos": [".mp4", ".mov", ".avi", ".mkv"],
     "Musica": [".mp3", ".wav", ".m4a"],
     "Comprimidos": [".zip", ".rar", ".7z"],
-    }
-EXTENSIONES_IGNORADAS = [".tmp", ".crdownload", ".part"]
+}
+
 
 def categoria_de(archivo):
     """Devuelve la categoría correspondiente al archivo."""
