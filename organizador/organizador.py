@@ -2,17 +2,21 @@
 """
 ORGANIZADOR DE DESCARGAS
 ========================
-Organiza archivos según su extensión y los mueve
-a una carpeta correspondiente a su categoría.
+Organiza archivos según su extensión, muestra un resumen
+estadístico y guarda un registro de los movimientos.
 """
 
 from pathlib import Path
 import shutil
 import time
+from datetime import datetime
 
 # Carpeta que se va a ordenar. Empezamos con una de prueba para no
 # tocar tu carpeta de Descargas real.
 CARPETA = Path.home() / "Downloads"
+
+# Archivo donde se guardarán los movimientos
+REGISTRO = "registro_organizacion.txt"
 
 # Categorías y extensiones de los archivos
 CATEGORIAS = {
@@ -53,7 +57,7 @@ def ruta_sin_colision(destino, nombre_archivo):
         contador += 1
 
 def organizar(carpeta):
-    """Organiza los archivos dentro de sus respectivas carpetas."""
+    """Organiza los archivos y registra los movimientos realizados."""
 
     if not carpeta.exists():
         print(f"No encontré la carpeta '{carpeta}'.")
@@ -80,11 +84,42 @@ def organizar(carpeta):
             movidos += 1                        # Suma uno al contador
 
             print(f"  {archivo.name} -> {categoria}/")
+
+            contadores[categoria] += 1
             movidos += 1
+
+            movimientos.append(
+                f"{archivo.name} -> {categoria}/"
+            )
 
     segundos = time.time() - inicio
 
-    print(f"\n¡Listo! Organicé {movidos} archivos en {segundos:.3f} segundos.")
+    # Mostrar resumen estadístico
+    print("\n===== RESUMEN DE ORGANIZACIÓN =====")
+
+    for categoria, cantidad in contadores.items():
+        print(f"{categoria}: {cantidad} archivos")
+
+    print(f"TOTAL: {movidos} archivos")
+    print(f"Tiempo de ejecución: {segundos:.3f} segundos")
+
+    # Guardar fecha, hora y movimientos en el registro
+    ruta_registro = carpeta / REGISTRO
+
+    with open(ruta_registro, "a", encoding="utf-8") as registro:
+        fecha_hora = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+
+        registro.write(f"\nFecha y hora: {fecha_hora}\n")
+
+        if movimientos:
+            for movimiento in movimientos:
+                registro.write(movimiento + "\n")
+        else:
+            registro.write("No se realizaron movimientos.\n")
+
+        registro.write("-" * 40 + "\n")
+
+    print(f"\nRegistro actualizado: {REGISTRO}")
 
 
 if __name__ == "__main__":
