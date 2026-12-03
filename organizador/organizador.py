@@ -24,12 +24,14 @@ import time                # Para medir cuánto se demora
 CARPETA = Path("descargas_de_prueba")
 
 # Cada categoría y las extensiones que le pertenecen
+# Nueva categoria: Instaladores
 CATEGORIAS = {
     "Imagenes":    [".jpg", ".jpeg", ".png", ".gif", ".webp"],
     "Documentos":  [".pdf", ".docx", ".xlsx", ".pptx", ".txt", ".csv"],
     "Videos":      [".mp4", ".mov", ".avi", ".mkv"],
     "Musica":      [".mp3", ".wav", ".m4a"],
     "Comprimidos": [".zip", ".rar", ".7z"],
+    "Instaladores": [".exe", ".msi"],
 }
 
 
