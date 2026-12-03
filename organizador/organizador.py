@@ -11,8 +11,9 @@ import shutil
 import time
 from datetime import datetime
 
-# Carpeta que se va a organizar
-CARPETA = Path("descargas_de_prueba")
+# Carpeta que se va a ordenar. Empezamos con una de prueba para no
+# tocar tu carpeta de Descargas real.
+CARPETA = Path.home() / "Downloads"
 
 # Archivo donde se guardarán los movimientos
 REGISTRO = "registro_organizacion.txt"
@@ -24,8 +25,8 @@ CATEGORIAS = {
     "Videos": [".mp4", ".mov", ".avi", ".mkv"],
     "Musica": [".mp3", ".wav", ".m4a"],
     "Comprimidos": [".zip", ".rar", ".7z"],
-}
-
+    }
+EXTENSIONES_IGNORADAS = [".tmp", ".crdownload", ".part"]
 
 def categoria_de(archivo):
     """Devuelve la categoría correspondiente al archivo."""
@@ -41,6 +42,19 @@ def categoria_de(archivo):
 
     return "Otros"
 
+def ruta_sin_colision(destino, nombre_archivo):
+    """Si el archivo ya existe en destino, devuelve nombre (2).ext, (3).ext, etc."""
+    ruta = destino / nombre_archivo
+    if not ruta.exists():
+        return ruta
+    stem = ruta.stem
+    suffix = ruta.suffix
+    contador = 2
+    while True:
+        nueva_ruta = destino / f"{stem} ({contador}){suffix}"
+        if not nueva_ruta.exists():
+            return nueva_ruta
+        contador += 1
 
 def organizar(carpeta):
     """Organiza los archivos y registra los movimientos realizados."""
@@ -48,31 +62,26 @@ def organizar(carpeta):
     if not carpeta.exists():
         print(f"No encontré la carpeta '{carpeta}'.")
         return
+        archivos_a_mover = [a for a in carpeta.iterdir() if a.is_file()]
+    respuesta = input(
+        f"Voy a ordenar {len(archivos_a_mover)} archivos en {carpeta}. ¿Continuar? (s/n): "
+    ).strip().lower()
+    if respuesta != "s":
+        print("Operación cancelada. No se movió ningún archivo.")
+        return
+    inicio = time.time()                        # Empieza el cronómetro
+    movidos = 0                                 # Contador de archivos movidos
 
-    inicio = time.time()
-    movidos = 0
-
-    # Contadores para cada categoría
-    contadores = {categoria: 0 for categoria in CATEGORIAS}
-    contadores["Otros"] = 0
-
-    # Lista para guardar los movimientos
-    movimientos = []
-
-    for archivo in carpeta.iterdir():
-
-        if archivo.is_file():
-
-            # Evita mover el archivo de registro
-            if archivo.name == REGISTRO:
-                continue
-
+    for archivo in carpeta.iterdir():           # Recorre lo que hay adentro
+        if archivo.is_file() and archivo.suffix.lower() not in EXTENSIONES_IGNORADAS:                  # Ignora las carpetas
             categoria = categoria_de(archivo)
 
             destino = carpeta / categoria
-            destino.mkdir(exist_ok=True)
-
-            shutil.move(str(archivo), str(destino / archivo.name))
+            destino.mkdir(exist_ok=True)        # Crea la subcarpeta si no existe
+            ruta_final = ruta_sin_colision(destino, archivo.name)
+            shutil.move(str(archivo), str(ruta_final))
+            print(f"  {archivo.name}  ->  {categoria}/{ruta_final.name}")
+            movidos += 1                        # Suma uno al contador
 
             print(f"  {archivo.name} -> {categoria}/")
 
